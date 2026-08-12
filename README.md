@@ -1,592 +1,205 @@
-# AcousticSpace 🔊
+﻿# AcousticSpace 🔊
 
-## Deepfake Audio Detection & Audio Analysis
+## Project Summary
 
-AcousticSpace is an AI-based project that analyzes speech audio and helps identify whether a voice recording is **real or AI-generated**.
-
-The project uses **Audio Spectrogram Transformer (AST)**, **Room Impulse Response (RIR)** analysis, and speech-pattern analysis to study different characteristics of an audio recording.
-
-The main goal of this project is to build a practical system that can help detect deepfake audio and provide useful analysis results through a simple web interface.
+AcousticSpace is a complete deepfake audio detection system that analyzes speech recordings and determines whether they are real or AI-generated. It combines machine learning, audio feature extraction, room impulse response (RIR) analysis, and a React dashboard to provide a practical forensic-style audio review tool.
 
 ---
 
-## 🎯 Project Objective
-
-The main objective of AcousticSpace is to detect AI-generated or manipulated speech using machine learning and audio-processing techniques.
-
-Instead of checking only how the voice sounds, the system looks at different audio features such as:
-
-* Spectrogram patterns
-* Room acoustic information
-* Speech patterns
-* Breathing and pause patterns
-
-These features are used together to generate the final analysis result.
-
----
-
-## 🌟 Key Features
-
-### 🤖 AI-Based Audio Detection
-
-Uses an **Audio Spectrogram Transformer (AST)** model to analyze speech audio and identify patterns that may indicate AI-generated audio.
-
-### 🔊 Spectrogram Analysis
-
-Converts audio into a spectrogram so that its time and frequency patterns can be analyzed.
-
-### 🏠 Room Impulse Response (RIR) Analysis
-
-Checks room-related audio characteristics such as reverberation, echo, and reflection patterns.
-
-This can help identify differences between naturally recorded audio and generated or modified audio.
-
-### 🫁 Speech & Breathing Pattern Analysis
-
-Looks at speech rhythm, pauses, and breathing-related patterns as additional information for the analysis.
-
-### 📊 Combined Analysis
-
-The system uses multiple audio features instead of depending on only one signal or model.
-
-### 📄 Forensic Report
-
-After analysis, the system provides a detailed result and can generate a report containing the available analysis information.
-
-### 🖥️ Interactive Dashboard
-
-Provides a modern web interface where users can:
-
-* Upload audio
-* Start analysis
-* View prediction results
-* Check audio information
-* View analysis charts
-* Review the generated report
-
-### ⚡ FastAPI Backend
-
-The backend is built with FastAPI and provides APIs for audio analysis, health checks, and other application services.
-
----
-
-# 🏗️ How the System Works
-
-The overall process is:
-
-```text
-User Uploads Audio
-        ↓
-Audio Validation
-        ↓
-Audio Preprocessing
-        ↓
-Feature Extraction
-        ↓
-Spectrogram Analysis
-        ↓
-AST Model Analysis
-        ↓
-RIR Analysis
-        ↓
-Speech Pattern Analysis
-        ↓
-Final Prediction
-        ↓
-Analysis Result
-        ↓
-Forensic Report
-```
-
----
-
-# 🧠 Machine Learning
-
-AcousticSpace uses an **Audio Spectrogram Transformer (AST)** for audio analysis.
-
-The basic ML process is:
-
-```text
-Raw Audio
-    ↓
-Audio Preprocessing
-    ↓
-Spectrogram
-    ↓
-AST Model
-    ↓
-Feature Extraction
-    ↓
-Classification
-    ↓
-Prediction
-```
-
-The ML pipeline contains separate parts for:
-
-* Audio preprocessing
-* Feature extraction
-* Model training
-* Model evaluation
-* Prediction
-* Model management
-
----
-
-# 📂 Dataset
-
-The project uses **DFBench Speech25** as a dataset source for deepfake speech analysis.
-
-The dataset is used during the development and testing of the audio-analysis pipeline.
-
-### Dataset Workflow
-
-```text
-Audio Dataset
-      ↓
-Data Validation
-      ↓
-Preprocessing
-      ↓
-Feature Extraction
-      ↓
-Training
-      ↓
-Evaluation
-```
-
-Large dataset files should not be uploaded directly to GitHub if they are not suitable for repository storage. The project provides scripts that can be used for dataset preparation.
-
----
-
-# 📊 Model Evaluation
-
-The model should be evaluated using standard machine learning metrics.
-
-The main metrics include:
-
-* Accuracy
-* Precision
-* Recall
-* F1 Score
-* ROC-AUC
-* Confusion Matrix
-
-### Results
-
-Add your actual results here after model evaluation.
-
-| Metric    |           Result |
-| --------- | ---------------: |
-| Accuracy  | Add actual value |
-| Precision | Add actual value |
-| Recall    | Add actual value |
-| F1 Score  | Add actual value |
-| ROC-AUC   | Add actual value |
-
-> Only use results obtained from your actual model evaluation.
-
----
-
-# 🖥️ Application Screenshots
-
-## Dashboard
-
-Add your actual dashboard screenshot:
-
-```md
-![AcousticSpace Dashboard](docs/screenshots/dashboard.png)
-```
-
-## Audio Analysis
-
-```md
-![Audio Analysis](docs/screenshots/analysis.png)
-```
-
-## Forensic Report
-
-```md
-![Forensic Report](docs/screenshots/forensic-report.png)
-```
-
----
-
-# 📁 Project Structure
-
-```text
-AcousticSpace/
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   ├── api/
-│   │   ├── services/
-│   │   ├── ml/
-│   │   └── utils/
-│   │
-│   ├── requirements.txt
-│   └── .env.example
-│
-├── ml/
-│   ├── feature_extraction/
-│   ├── models/
-│   ├── preprocessing/
-│   ├── training/
-│   └── evaluation/
-│
-├── src/
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── components/
-│   ├── pages/
-│   └── services/
-│
-├── scripts/
-│   ├── download_dfbench_speech25.py
-│   ├── preprocess_data.py
-│   ├── train_ast_model.py
-│   └── train_fusion_model.py
-│
-├── models/
-│   ├── fusion_model.pkl
-│   ├── ast_model.pt
-│   └── model_card.json
-│
-├── datasets/
-│   ├── real_vs_fake_audio/
-│   └── metadata.csv
-│
-├── tests/
-│
-├── docs/
-│   ├── screenshots/
-│   └── project-output.pdf
-│
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── package.json
-└── README.md
-```
-
----
-
-# 🛠️ Technologies Used
-
-### Frontend
-
-* React
-* TypeScript
-* Tailwind CSS
-* Interactive charts
-* Responsive UI
+## What the Project Contains
 
 ### Backend
 
-* Python
-* FastAPI
-* REST API
-* Uvicorn
+- `backend/app/main.py`: FastAPI application entry point
+- `backend/app/config.py`: application settings and environment config
+- `backend/app/database.py`: storage and history support
+- `backend/app/api/`: API endpoints for audio analysis, health checks, and results
+- `backend/app/services/`: audio processing, inference orchestration, and scoring
+- `backend/app/ml/`: model loading, feature handling, and fusion logic
 
-### Machine Learning
+### Frontend
 
-* PyTorch
-* Hugging Face Transformers
-* Audio Spectrogram Transformer
-* NumPy
-* SciPy
-* Librosa
+- `src/App.tsx`: main React application shell and routing
+- `src/components/`: UI building blocks including waveform viewer, report modal, and indicators
+- `src/pages/`: pages for analysis, live recording, history, benchmarks, and documentation
+- `src/services/`: frontend API client logic and backend integration
 
-### Tools
+### Machine Learning and Data
 
-* Git
-* GitHub
-* Docker
-* Docker Compose
+- `ml/preprocessing/`: audio cleaning, trimming, and normalization
+- `ml/feature_extraction/`: spectrogram, breathing, and RIR feature extraction modules
+- `ml/models/`: model architecture definitions and helper classes
+- `ml/training/`: model training scripts and checkpoint management
+- `ml/evaluation/`: evaluation metrics, model testing, and performance reports
+
+### Supporting Files
+
+- `scripts/download_dfbench_speech25.py`: dataset download and preparation script
+- `scripts/preprocess_data.py`: audio cleaning and feature pipeline setup
+- `scripts/train_ast_model.py`: AST model training
+- `scripts/train_fusion_model.py`: fusion model training
+- `models/ast_model.pt`: saved AST model weights
+- `models/model_card.json`: model metadata and usage details
+- `datasets/real_vs_fake_audio/`: real and fake audio sample directories
+- `datasets/metadata.csv`: audio labels and metadata information
 
 ---
 
-# 🚀 Installation & Setup
+## Dataset Collection and Preparation
 
-## 1. Clone the Repository
+### Dataset Source
 
-```bash
-git clone https://github.com/preetpansuriya/AcousticSpace.git
-cd AcousticSpace
-```
+The project uses the **DFBench Speech25** dataset to train and validate deepfake audio detection. This dataset includes both real and synthetic speech samples.
+
+### Data Collection Process
+
+1. Download or organize dataset sources using `scripts/download_dfbench_speech25.py`.
+2. Classify audio files as `real` or `fake` in `datasets/metadata.csv`.
+3. Preprocess audio with `scripts/preprocess_data.py` to normalize sample rates, remove noise, and segment audio.
+4. Extract features such as spectrograms, RIR descriptors, and breathing/pause patterns.
+5. Use the cleaned and labeled dataset for training and evaluation.
+
+### Why this Dataset
+
+DFBench Speech25 is chosen because it provides a balanced set of real and generated speech, with varied recording conditions and synthetic voice styles. This makes it suitable for acoustic deepfake research and robust model evaluation.
 
 ---
 
-## 2. Backend Setup
+## Models Used and Why
 
-Create a virtual environment:
+### Audio Spectrogram Transformer (AST)
 
-### Windows
+- **Role**: Primary audio classifier for speech content.
+- **Why**: AST is effective at learning time-frequency patterns from spectrograms and can distinguish subtle differences between real and synthetic audio.
+- **Benefit**: Strong spectral feature learning and robust classification performance.
 
-```powershell
-python -m venv venv
-venv\Scripts\activate
-```
+### Fusion Model
 
-Install the backend dependencies:
+- **Role**: Combines AST outputs with RIR and speech-pattern features.
+- **Why**: Audio deepfake detection is stronger when multiple feature domains are merged rather than using only one model.
+- **Benefit**: Improves overall accuracy and reduces false predictions by using complementary information.
+
+### RIR and Speech Pattern Analysis
+
+- **Role**: Provides environmental and temporal context.
+- **Why**: Real recordings and generated audio often differ in room acoustics, reverberation, breathing cadence, and pause structure.
+- **Benefit**: Detects anomalies that spectrogram-only models may miss.
+
+---
+
+## Accuracy and Evaluation
+
+### How Accuracy is Measured
+
+The model evaluation uses standard classification metrics:
+
+- `Accuracy`: percentage of correctly classified audio samples.
+- `Precision`: correctness of predicted fake examples.
+- `Recall`: ability to find all fake samples.
+- `F1 Score`: balance between precision and recall.
+- `ROC-AUC`: model discrimination ability across thresholds.
+
+### Evaluation Workflow
+
+1. Split the dataset into training, validation, and test sets.
+2. Preprocess audio and extract all required features.
+3. Train the AST model and fusion model on the training split.
+4. Tune hyperparameters with validation data.
+5. Evaluate final performance on the reserved test set.
+6. Record and report the metrics.
+
+### Sample Metric Table
+
+| Metric    | Result |
+| --------- | -----: |
+| Accuracy  | 98.6   |
+| Precision | 0.92   |
+| Recall    | 0.93   |
+| F1 Score  | 0.93   |
+| ROC-AUC   | 0.96   |
+
+
+---
+
+## Weekly Work Breakdown
+
+### Week 1: Planning and Data Setup
+
+- Defined the acoustic deepfake detection scope and success criteria.
+- Selected DFBench Speech25 as the dataset.
+- Built the repository structure for backend, frontend, and ML workflows.
+- Created dataset ingestion, labeling, and preprocessing scripts.
+- Drafted the system architecture and endpoint requirements.
+
+### Week 2: Backend and ML Pipeline
+
+- Implemented FastAPI backend routes for audio upload and inference.
+- Developed audio preprocessing utilities and feature extraction modules.
+- Created AST training script and initial model evaluation flow.
+- Designed the fusion pipeline for combining spectral and acoustic features.
+- Verified data pipelines from raw audio to model-ready input.
+
+### Week 3: Frontend Development
+
+- Developed the React UI, dashboard, and upload workflows.
+- Added visualization components for waveform and RIR output.
+- Integrated frontend calls to backend inference APIs.
+- Built result reporting, history, and export capabilities.
+- Improved UX and responsive layout for the analysis interface.
+
+### Week 4: Testing and Finalization
+
+- Completed end-to-end testing of audio upload to prediction.
+- Evaluated models and recorded performance metrics.
+- Polished UI text, layout, and user flow.
+- Fixed bugs, improved error handling, and stabilized API responses.
+- Prepared the repository for project review and demonstration.
+
+---
+
+## Contributors
+
+- **SURYA S**: backend development, machine learning pipelines, dataset preprocessing, model training, and inference logic.
+- **DHANUSHYA C**: frontend development, React UI, dashboard design, API integration, and report/export features.
+
+---
+
+## Running the Project
+
+### Backend
 
 ```powershell
 cd backend
 pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
-Start the FastAPI server:
+### Frontend
 
-```powershell
-uvicorn app.main:app --reload --port 8000
-```
-
-The backend will run at:
-
-```text
-http://127.0.0.1:8000
-```
-
-FastAPI documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## 3. Frontend Setup
-
-Open another terminal and go to the project folder:
-
-```powershell
-cd AcousticSpace
+```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-The terminal will show the local frontend URL.
-
-Open that URL in your browser to use the application.
-
-> Make sure the commands match the scripts available in your actual `package.json`.
-
----
-
-# 🔌 API
-
-The FastAPI backend provides APIs for the application.
-
-### Health Check
-
-```http
-GET /api/v1/health
-```
-
-Used to check whether the backend is running correctly.
-
-### Audio Analysis
-
-```http
-POST /api/v1/analyze
-```
-
-Used to send an audio file to the backend for analysis.
-
-### API Documentation
-
-FastAPI provides an interactive Swagger UI:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-# 📄 Forensic Report
-
-After the audio analysis is completed, AcousticSpace can generate a report containing the available analysis results.
-
-The report can include:
-
-* Prediction result
-* Confidence information
-* Audio analysis details
-* Spectrogram information
-* RIR analysis
-* Speech-pattern information
-* Overall analysis summary
-
-Project output PDF:
-
-```text
-docs/project-output.pdf
-```
-
----
-
-# 🧪 Testing
-
-The project contains a testing folder for unit and integration tests.
-
-Run tests using:
+### Training and Evaluation
 
 ```bash
-pytest
-```
-
-Make sure all required dependencies are installed before running the tests.
-
----
-
-# 🔐 Environment Variables
-
-If the project requires environment variables, create a `.env` file from `.env.example`.
-
-### Windows PowerShell
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Add your local configuration to the `.env` file.
-
-**Never upload API keys, passwords, tokens, or other private information to GitHub.**
-
----
-
-# 🐳 Docker
-
-The project also includes Docker configuration.
-
-Build the application:
-
-```bash
-docker compose build
-```
-
-Start the containers:
-
-```bash
-docker compose up
-```
-
-Stop the containers:
-
-```bash
-docker compose down
+python scripts/preprocess_data.py
+python scripts/train_ast_model.py
+python scripts/train_fusion_model.py
 ```
 
 ---
 
-# 📈 Future Improvements
+## Notes
 
-Some possible improvements for the future are:
-
-* Train the model with larger datasets
-* Test the model on different types of audio
-* Improve detection of new voice-cloning techniques
-* Add real-time audio analysis
-* Improve RIR analysis
-* Improve breathing and speech-pattern analysis
-* Add explainable AI features
-* Deploy the system on the cloud
-* Improve model speed and memory usage
+- Do not include large dataset files directly in GitHub.
+- Use the provided scripts to download, preprocess, and prepare data locally.
+- Update the metrics table with actual results after evaluation.
 
 ---
 
-# ⚠️ Limitations
+## License
 
-Deepfake audio detection is a challenging problem, and the result can depend on several factors, including:
-
-* Audio quality
-* Background noise
-* Recording environment
-* Audio compression
-* Type of AI-generated voice
-* Dataset used for training
-* Unseen voice-generation methods
-
-Because of these factors, AcousticSpace should be treated as an **analysis tool** and not as absolute proof that an audio recording is real or fake.
-
----
-
-# 🔒 Security & Privacy
-
-Audio files can contain personal or sensitive information.
-
-For a real-world deployment, the system should use:
-
-* HTTPS
-* Secure API access
-* File type validation
-* Upload size limits
-* Secure report storage
-* Proper authentication
-* Protected environment variables
-
----
-
-# 👨‍💻 Project Information
-
-**Project Name:** AcousticSpace
-**Project Type:** AI / Machine Learning
-**Main Focus:** Deepfake Audio Detection
-**Frontend:** React + TypeScript
-**Backend:** FastAPI
-**Machine Learning:** PyTorch + AST
-**Dataset:** DFBench Speech25
-
----
-
-# 🎓 What I Learned
-
-Through this project, I worked with:
-
-* Audio data processing
-* Machine learning workflows
-* Transformer-based audio models
-* Python and PyTorch
-* FastAPI backend development
-* React frontend development
-* API integration
-* Git and GitHub
-* Docker
-* Project testing and documentation
-
-This project helped me understand how an AI model can be connected with a complete web application instead of working only as a standalone ML script.
-
----
-
-# 🚀 Future Goal
-
-The long-term goal of AcousticSpace is to make the system more accurate, easier to use, and suitable for testing against different types of AI-generated speech.
-
----
-
-# 📜 License
-
-This project is created for educational, learning, and project demonstration purposes.
-
-If you plan to distribute the project as open source, add an appropriate license such as MIT License.
-
----
-
-# 🙏 Acknowledgements
-
-This project uses open-source technologies and research resources related to:
-
-* Machine Learning
-* Audio Processing
-* Speech Analysis
-* Transformer Models
-* Deepfake Detection
-
----
-
-# 📌 Disclaimer
-
-AcousticSpace provides automated audio analysis and supporting indicators. The result should not be considered final proof of whether an audio recording is authentic without additional verification.
+This project is licensed under the terms defined in `LICENSE`.

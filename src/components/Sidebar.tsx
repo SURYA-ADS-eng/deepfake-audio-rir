@@ -12,40 +12,40 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, histo
   const menuItems = [
     {
       id: 'dashboard',
-      label: 'Forensic Inspector',
+      label: 'RIR Inspector',
       icon: Activity,
-      description: 'Audio upload, RIR analyzer & waveform'
+      description: 'Upload audio and check room impulse response.'
     },
     {
       id: 'compare',
-      label: 'A/B Dual Inspector',
+      label: 'Compare Audio',
       icon: ArrowLeftRight,
-      description: 'Side-by-side voice & RIR delta'
+      description: 'Compare two recordings for deepfake signs.'
     },
     {
       id: 'benchmarks',
-      label: 'DFBench Test Suite',
+      label: 'Benchmarks',
       icon: Database,
-      description: 'HuggingFace Speech25 & ASVspoof'
+      description: 'Real vs synthetic audio test samples.'
     },
     {
       id: 'history',
-      label: 'Analysis History',
+      label: 'History',
       icon: History,
       badge: historyCount,
-      description: 'Saved forensic reports & logs'
+      description: 'Previous analysis results.'
     },
     {
       id: 'reports',
-      label: 'Forensic Reports',
+      label: 'Reports',
       icon: FileText,
-      description: 'Security briefs & threat exports'
+      description: 'Download simple detection summaries.'
     },
     {
       id: 'docs',
-      label: 'Physics Architecture',
+      label: 'RIR Guide',
       icon: BookOpen,
-      description: 'RIR math, RT60 & AST Transformer'
+      description: 'How room impulse response finds deepfakes.'
     }
   ];
 

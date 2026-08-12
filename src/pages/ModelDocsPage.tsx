@@ -8,7 +8,7 @@ export const ModelDocsPage: React.FC = () => {
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Hero Banner */}
       <div className="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 backdrop-blur-2xl space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-4">
           <div className="flex items-center space-x-3">
             <div className="p-3 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 shadow-inner">
               <BookOpen className="w-6 h-6" />
@@ -86,7 +86,7 @@ export const ModelDocsPage: React.FC = () => {
           </div>
 
           {/* 2. Key Modules & Physics Math */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             {/* Module A: RIR & Reverb Isolation */}
             <div className="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 backdrop-blur-2xl space-y-3">
               <div className="flex items-center space-x-2 text-amber-400">
@@ -136,7 +136,7 @@ export const ModelDocsPage: React.FC = () => {
               The fine-tuned Audio Spectrogram Transformer (AST) converts 2D Mel-Spectrogram patches into self-attention embeddings, evaluating high-frequency vocoder phase cancellation (&gt;6.8 kHz) and mel-energy kurtosis.
             </p>
 
-            <div className="glass-card p-4 rounded-2xl border border-white/10 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs font-mono">
+            <div className="glass-card p-4 rounded-2xl border border-white/10 grid grid-cols-1 gap-3.5 text-xs font-mono">
               <div className="p-3 rounded-xl bg-slate-900/80 border border-white/10">
                 <p className="text-cyan-300 font-bold mb-1">1. Librosa DSP Pipeline</p>
                 <p className="text-[11px] text-slate-400 font-sans font-medium">Mel-Spectrogram extraction, RIR reverberation decay & spectral centroid calculation.</p>
@@ -159,7 +159,7 @@ export const ModelDocsPage: React.FC = () => {
               <h2 className="text-sm font-bold uppercase tracking-wider">Key UI & Visual Design Architecture Highlights</h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 gap-4 text-xs">
               <div className="glass-card p-4 rounded-2xl border border-cyan-500/30 bg-cyan-950/20 space-y-2">
                 <div className="flex items-center space-x-2 text-cyan-300 font-bold">
                   <Box className="w-4 h-4" />
@@ -181,12 +181,12 @@ export const ModelDocsPage: React.FC = () => {
               </div>
 
               <div className="glass-card p-4 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 space-y-2">
-                <div className="flex items-center space-x-2 text-emerald-300 font-bold">
+                <div className="flex items-center space-x-2 text-rose-300 font-bold">
                   <Activity className="w-4 h-4" />
-                  <span>Audio File Parser & Live Microphone Recorder</span>
+                  <span>Audio File Parser & Ember Trace Capture Studio</span>
                 </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Multi-format drag-and-drop audio file upload (.wav, .mp3, .flac, .ogg, .m4a), real-time browser microphone audio recording with live waveform visualizer, and ASVspoof/DFBench benchmark datasets.
+                  Multi-format drag-and-drop audio file upload (.wav, .mp3, .flac, .ogg, .m4a), real-time ember trace capture with live waveform visualization, and ASVspoof/DFBench benchmark datasets.
                 </p>
               </div>
 
@@ -226,7 +226,7 @@ export const ModelDocsPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+            <div className="grid grid-cols-1 gap-3 text-xs font-mono">
               <div className="p-3 rounded-xl bg-slate-900/90 border border-white/10">
                 <span className="text-slate-400 text-[10px] block font-sans">OpenAPI Spec</span>
                 <span className="text-cyan-300 font-bold">GET /api/v1/docs</span>
@@ -289,7 +289,7 @@ export const ModelDocsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 gap-4 text-xs">
               {/* Week 1 */}
               <div className="glass-card p-4 rounded-2xl border border-cyan-500/30 bg-slate-900/80 space-y-2">
                 <div className="flex items-center justify-between">

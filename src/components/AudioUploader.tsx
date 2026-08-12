@@ -112,7 +112,7 @@ export const AudioUploader: React.FC<AudioUploaderProps> = ({
         <span className="text-xs text-slate-400 font-mono font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/10">22.05kHz / 16-bit PCM</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {/* 1. Drag & Drop File Upload */}
         <div
           id="dropzone-upload"
@@ -190,13 +190,13 @@ export const AudioUploader: React.FC<AudioUploaderProps> = ({
           </button>
         </div>
 
-        {/* 3. Live Microphone Recording */}
+        {/* 3. Ember Trace Capture */}
         <div className="glass-3d-card rounded-2xl p-5 border border-white/15 flex flex-col justify-between shadow-xl">
           <div>
             <div className="flex items-center justify-between mb-2.5">
               <label className="text-xs font-extrabold text-slate-100 flex items-center space-x-2">
-                <Mic className="w-4 h-4 text-emerald-400" />
-                <span>Live Mic Inspection</span>
+                <Mic className="w-4 h-4 text-red-300" />
+                <span>Ember Trace Capture</span>
               </label>
               {isRecording && (
                 <span className="text-[10px] font-mono text-red-400 animate-pulse font-extrabold glass-pill px-2.5 py-0.5 rounded-full border border-red-500/40">
@@ -206,7 +206,7 @@ export const AudioUploader: React.FC<AudioUploaderProps> = ({
             </div>
 
             <p className="text-[10px] text-slate-300 leading-relaxed font-medium">
-              Speak into your microphone to test real-time room impulse response (RIR) and breathing cadence.
+              Input your live source for real-time acoustic trace capture, room response validation, and breathing cadence detection.
             </p>
 
             <div className="mt-3 flex items-center space-x-2">
@@ -228,10 +228,10 @@ export const AudioUploader: React.FC<AudioUploaderProps> = ({
               id="btn-start-mic"
               onClick={startRecording}
               disabled={isLoading}
-              className="mt-4 w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all disabled:opacity-50 shadow-lg shadow-emerald-500/25 ring-1 ring-white/20 active:scale-95"
+              className="mt-4 w-full py-2.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all disabled:opacity-50 shadow-lg shadow-red-500/25 ring-1 ring-white/20 active:scale-95"
             >
               <Mic className="w-3.5 h-3.5" />
-              <span>Record Microphone</span>
+              <span>Start Ember Trace</span>
             </button>
           ) : (
             <button

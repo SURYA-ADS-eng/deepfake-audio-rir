@@ -30,8 +30,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner / Upload Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6">
+        <div>
           <AudioUploader
             onAnalyzeFile={onAnalyzeFile}
             onAnalyzeSample={onAnalyzeSample}
@@ -100,7 +100,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <WaveformViewer report={currentReport} />
 
           {/* Suspicious Regions & RIR Acoustic Profile */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <SuspiciousRegions anomalies={currentReport.anomalies} />
             <RirVisualizer rir={currentReport.rir} />
           </div>

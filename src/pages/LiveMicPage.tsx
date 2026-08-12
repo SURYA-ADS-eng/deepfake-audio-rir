@@ -171,20 +171,20 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
     <div className="space-y-6">
       {/* Header Banner */}
       <Card3D glowColor="cyan" className="p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div className="flex items-center space-x-3">
-            <div className="p-3 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30 ring-1 ring-white/20">
-              <Mic className="w-6 h-6 text-white" />
+              <div className="p-3 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-600 text-white shadow-lg shadow-red-500/30 ring-1 ring-white/20">
+                <Mic className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-100 flex items-center space-x-2">
+                  <span>Real-Time Ember Trace Studio</span>
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Capture live speech to analyze environmental reverb, RT60 decay, and breathing cadence in real time.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-lg font-extrabold text-slate-100 flex items-center space-x-2">
-                <span>Real-Time Microphone Forensic Studio</span>
-              </h2>
-              <p className="text-xs text-slate-400">
-                Capture live speech to analyze environmental reverb, RT60 decay, and breathing cadence in real time.
-              </p>
-            </div>
-          </div>
 
           <div className="flex items-center space-x-3">
             <div className="glass-pill px-3 py-1.5 rounded-xl text-xs font-mono font-bold text-slate-300 border border-white/10 flex items-center space-x-2">
@@ -195,9 +195,9 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
         </div>
 
         {/* Studio Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <div className="grid grid-cols-1 gap-6 mt-6">
           {/* Live Recording Panel */}
-          <div className="md:col-span-2 glass-3d-card p-6 rounded-2xl border border-white/15 space-y-5">
+          <div className="glass-3d-card p-6 rounded-2xl border border-white/15 space-y-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold text-slate-200 flex items-center space-x-2">
                 <Activity className="w-4 h-4 text-cyan-400" />
@@ -219,14 +219,14 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
               />
               {!micActive && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/60 backdrop-blur-xs">
-                  <Mic className="w-8 h-8 text-cyan-400/50 mb-2" />
-                  <p className="text-xs text-slate-400 font-medium">Click "Start Live Inspection" to activate microphone</p>
+                  <Mic className="w-8 h-8 text-red-300/50 mb-2" />
+                  <p className="text-xs text-slate-400 font-medium">Click "Start Ember Capture" to activate the live source trace</p>
                 </div>
               )}
             </div>
 
             {/* Controls Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <div className="flex flex-col items-start justify-between gap-4 pt-2">
               <div className="flex items-center space-x-3">
                 <input
                   type="checkbox"
@@ -244,10 +244,10 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
                 <button
                   onClick={startMicRecording}
                   disabled={isLoading}
-                  className="py-3 px-6 glass-3d-button bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-xl active:scale-95 transition-all disabled:opacity-50"
+                  className="py-3 px-6 glass-3d-button bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-xl active:scale-95 transition-all disabled:opacity-50"
                 >
                   <Mic className="w-4 h-4" />
-                  <span>Start Live Mic Inspection</span>
+                  <span>Start Live Audio Capture</span>
                 </button>
               ) : (
                 <button
@@ -255,7 +255,7 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
                   className="py-3 px-6 bg-gradient-to-r from-red-600 to-rose-600 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-xl active:scale-95 transition-all"
                 >
                   <MicOff className="w-4 h-4" />
-                  <span>Stop & Run RIR Forensic Audit (00:{recordSeconds < 10 ? '0' + recordSeconds : recordSeconds})</span>
+                  <span>Stop and Analyze Capture (00:{recordSeconds < 10 ? '0' + recordSeconds : recordSeconds})</span>
                 </button>
               )}
             </div>
@@ -312,7 +312,7 @@ export const LiveMicPage: React.FC<LiveMicPageProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="grid grid-cols-1 gap-4 text-xs">
             <div className="bg-white/5 p-3 rounded-xl border border-white/10">
               <span className="text-slate-400">Reflection Mismatch:</span>
               <p className="text-lg font-mono font-extrabold text-cyan-300 mt-1">

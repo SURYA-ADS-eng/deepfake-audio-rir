@@ -67,7 +67,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ benchmarkSamples }) =>
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header Banner */}
-      <div className="glass-3d-card rounded-3xl p-6 shadow-2xl border border-white/15 backdrop-blur-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="glass-3d-card rounded-3xl p-6 shadow-2xl border border-white/15 backdrop-blur-2xl flex flex-col items-start justify-between gap-4">
         <div className="flex items-center space-x-3">
           <div className="p-3 rounded-2xl glass-3d-button text-cyan-300 shadow-xl">
             <ArrowLeftRight className="w-6 h-6" />
@@ -94,7 +94,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ benchmarkSamples }) =>
       </div>
 
       {/* Selectors Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {/* Sample A Selector */}
         <Card3D glowColor="cyan" className="p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -132,7 +132,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ benchmarkSamples }) =>
                   {reportA.verdict}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono pt-1">
+              <div className="grid grid-cols-1 gap-3 text-left text-xs font-mono pt-1">
                 <div className="p-2 rounded-xl bg-slate-950/60">
                   <p className="text-[9px] text-slate-400 uppercase font-bold">Deepfake</p>
                   <p className="text-cyan-400 font-black">{reportA.overallDeepfakeProbability}%</p>
@@ -187,7 +187,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ benchmarkSamples }) =>
                   {reportB.verdict}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono pt-1">
+              <div className="grid grid-cols-1 gap-3 text-left text-xs font-mono pt-1">
                 <div className="p-2 rounded-xl bg-slate-950/60">
                   <p className="text-[9px] text-slate-400 uppercase font-bold">Deepfake</p>
                   <p className="text-purple-400 font-black">{reportB.overallDeepfakeProbability}%</p>
@@ -219,7 +219,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ benchmarkSamples }) =>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="grid grid-cols-1 gap-4 text-xs">
             {/* Metric 1: Deepfake Risk */}
             <div className="glass-panel p-4 rounded-2xl border border-white/10 space-y-2">
               <p className="text-[10px] uppercase font-extrabold text-slate-300">Deepfake Risk Probability</p>

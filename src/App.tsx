@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Activity, Database, History, FileText, HelpCircle, ArrowLeftRight, Mic, ArrowLeft } from 'lucide-react';
+import { Activity, Database, History, FileText, HelpCircle, ArrowLeftRight, Mic, ArrowLeft, MoreHorizontal } from 'lucide-react';
 import { ForensicReport, BenchmarkSample, AnalysisHistoryItem } from './types';
 import {
   fetchHealth,
@@ -51,7 +51,7 @@ const ParticleBackground3D: React.FC = () => {
       radius: Math.random() * 2 + 1,
       vx: (Math.random() - 0.5) * 0.3,
       vy: (Math.random() - 0.5) * 0.3,
-      color: Math.random() > 0.5 ? 'rgba(6, 182, 212, ' : 'rgba(168, 85, 247, '
+      color: Math.random() > 0.5 ? 'rgba(244, 63, 94, ' : 'rgba(225, 29, 72, '
     }));
 
     const render = () => {
@@ -92,7 +92,7 @@ const ParticleBackground3D: React.FC = () => {
             const py2 = cy + p2.y * scale2;
             const lineAlpha = (1 - dist / 180) * 0.15;
 
-            ctx.strokeStyle = `rgba(6, 182, 212, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(244, 63, 94, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(px, py);
@@ -123,7 +123,8 @@ const ParticleBackground3D: React.FC = () => {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
-  const [currentTheme] = useState<string>('theme-cyberpunk');
+  const [currentTheme] = useState<string>('theme-crimson');
+  const [showModuleMenu, setShowModuleMenu] = useState<boolean>(false);
   const [geminiActive, setGeminiActive] = useState<boolean>(false);
   const [benchmarkSamples, setBenchmarkSamples] = useState<BenchmarkSample[]>([]);
   const [historyItems, setHistoryItems] = useState<AnalysisHistoryItem[]>([]);
@@ -226,7 +227,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-glass-gradient ${currentTheme === 'theme-light' ? 'text-slate-900' : 'text-slate-100'} flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950 relative overflow-hidden ${currentTheme}`}>
+    <div className={`min-h-screen bg-glass-gradient ${currentTheme === 'theme-light' ? 'text-slate-900' : 'text-slate-100'} flex flex-col font-sans selection:bg-red-500 selection:text-slate-950 relative overflow-hidden ${currentTheme}`}>
       {/* Interactive 3D Ambient Particle Background */}
       <ParticleBackground3D />
 
@@ -242,47 +243,64 @@ export default function App() {
         {/* Main Content Area */}
         <main className="flex-1 p-4 md:p-6 overflow-y-auto max-w-7xl mx-auto w-full space-y-6 relative">
           {/* Ambient 3D Dynamic Floating Light Nodes */}
-          <div className="absolute top-10 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-float-3d" />
-          <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none animate-float-3d" style={{ animationDelay: '3s' }} />
+          <div className="absolute top-10 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none animate-float-3d" />
+          <div className="absolute bottom-20 right-10 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none animate-float-3d" style={{ animationDelay: '3s' }} />
 
           {/* Back to Portal Bar when inside a module */}
           {activeTab !== 'home' && (
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-xl">
               <button
                 onClick={() => setActiveTab('home')}
-                className="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 text-xs font-extrabold flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-md"
+                className="px-4 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/40 text-xs font-extrabold flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-md"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>← Back to Main Portal</span>
+                <span>← Back to Main Deck</span>
               </button>
-
-              <div className="flex items-center space-x-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
-                {[
-                  { id: 'dashboard', label: 'Forensic Inspector', icon: Activity },
-                  { id: 'live-mic', label: 'Live Mic', icon: Mic },
-                  { id: 'compare', label: 'Dual Inspector', icon: ArrowLeftRight },
-                  { id: 'benchmarks', label: 'DFBench', icon: Database },
-                  { id: 'history', label: 'History', icon: History, badge: historyItems.length },
-                  { id: 'reports', label: 'Reports', icon: FileText },
-                  { id: 'docs', label: 'Physics', icon: HelpCircle },
-                ].map((mod) => {
-                  const Icon = mod.icon;
-                  const isActive = activeTab === mod.id;
-                  return (
-                    <button
-                      key={mod.id}
-                      onClick={() => setActiveTab(mod.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 whitespace-nowrap cursor-pointer transition-all border ${
-                        isActive
-                          ? 'bg-cyan-500 text-white border-cyan-400 shadow-md shadow-cyan-500/30'
-                          : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border-white/10'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{mod.label}</span>
-                    </button>
-                  );
-                })}
+              <div className="relative">
+                <button
+                  onClick={() => setShowModuleMenu((show) => !show)}
+                  className="px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 flex items-center justify-center transition-all shadow-inner"
+                >
+                  <MoreHorizontal className="w-5 h-5" />
+                </button>
+                {showModuleMenu && (
+                  <div className="absolute right-0 mt-2 w-56 rounded-3xl bg-slate-950/95 border border-white/10 shadow-2xl backdrop-blur-xl overflow-hidden z-50">
+                    {[
+                      { id: 'dashboard', label: 'RIR Inspector', icon: Activity },
+                      { id: 'live-mic', label: 'Live Audio', icon: Mic },
+                      { id: 'compare', label: 'Compare Audio', icon: ArrowLeftRight },
+                      { id: 'benchmarks', label: 'Benchmarks', icon: Database },
+                      { id: 'history', label: 'History', icon: History, badge: historyItems.length },
+                      { id: 'reports', label: 'Reports', icon: FileText },
+                      { id: 'docs', label: 'RIR Guide', icon: HelpCircle },
+                    ].map((mod) => {
+                      const Icon = mod.icon;
+                      const isActive = activeTab === mod.id;
+                      return (
+                        <button
+                          key={mod.id}
+                          onClick={() => {
+                            setActiveTab(mod.id);
+                            setShowModuleMenu(false);
+                          }}
+                          className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-all ${
+                            isActive
+                              ? 'bg-red-500/15 text-white'
+                              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 text-red-300" />
+                          <span className="text-sm font-semibold">{mod.label}</span>
+                          {mod.badge !== undefined && mod.badge > 0 && (
+                            <span className="ml-auto text-[11px] font-semibold px-2 py-1 rounded-full bg-red-500/10 text-red-200 border border-red-400/20">
+                              {mod.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -300,76 +318,76 @@ export default function App() {
                 <div className="space-y-8 py-6 max-w-6xl mx-auto">
                   {/* Hero Header */}
                   <div className="text-center space-y-3">
-                    <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold backdrop-blur-md">
-                      <Activity className="w-4 h-4 text-cyan-400" />
-                      <span>3D Forensic Analysis Portal</span>
+                    <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-red-400/30 text-rose-200 text-xs font-extrabold backdrop-blur-md">
+                      <Activity className="w-4 h-4 text-rose-400" />
+                      <span>ACOUSTIC Detection Portal</span>
                     </div>
                     <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
-                      AcousticSpace Forensic Suite
+                      ACOUSTIC Deepfake Audio Detection Using RIR
                     </h2>
                     <p className="text-slate-300 text-sm md:text-base max-w-2xl mx-auto font-medium">
-                      Select a forensic module below to launch deepfake detection, room impulse response (RIR) spatial acoustics, or live audio verification.
+                      Detect audio deepfakes by comparing room impulse response and acoustic features from real and synthetic recordings.
                     </p>
                   </div>
 
                   {/* Module Launcher Cards Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <div className="grid grid-cols-1 gap-5 max-w-4xl mx-auto">
                     {[
                       {
                         id: 'dashboard',
-                        title: 'Forensic Inspector',
-                        desc: 'Primary 3D acoustic inspection engine for Room Impulse Response (RIR) & human breathing cadence analysis.',
+                        title: 'RIR Audio Inspector',
+                        desc: 'Analyze uploaded audio using room impulse response and acoustic signal features.',
                         icon: Activity,
-                        color: 'from-cyan-500 via-blue-600 to-indigo-600',
-                        badge: 'Core Engine'
+                        color: 'from-red-500 via-rose-600 to-rose-700',
+                        badge: 'Inspector'
                       },
                       {
                         id: 'live-mic',
-                        title: 'Live Mic Inspection',
-                        desc: 'Real-time live audio capture from microphone for instant spatial acoustic verification.',
+                        title: 'Live RIR Capture',
+                        desc: 'Record live audio and analyze room acoustics in real time.',
                         icon: Mic,
-                        color: 'from-rose-500 via-pink-600 to-purple-600',
-                        badge: 'Live Audio'
+                        color: 'from-red-500 via-rose-600 to-red-700',
+                        badge: 'Live'
                       },
                       {
                         id: 'compare',
-                        title: 'Dual Inspector',
-                        desc: 'Side-by-side comparative inspection between authentic human speech and synthetic AI audio tracks.',
+                        title: 'Dual Audio Compare',
+                        desc: 'Compare two recordings to find room impulse and deepfake differences.',
                         icon: ArrowLeftRight,
-                        color: 'from-purple-500 via-indigo-600 to-blue-600',
+                        color: 'from-red-500 via-rose-600 to-red-700',
                         badge: 'Compare'
                       },
                       {
                         id: 'benchmarks',
-                        title: 'DFBench Suite',
-                        desc: 'Access pre-analyzed benchmark datasets across ElevenLabs, XTTS, Bark, and human speaker samples.',
+                        title: 'Benchmark Library',
+                        desc: 'Browse known real and synthetic audio examples for comparison.',
                         icon: Database,
-                        color: 'from-amber-500 via-orange-600 to-red-600',
-                        badge: 'Dataset'
+                        color: 'from-red-500 via-rose-600 to-red-700',
+                        badge: 'Benchmarks'
                       },
                       {
                         id: 'history',
                         title: 'Analysis History',
-                        desc: 'Review past forensic inspection logs, confidence metrics, and saved analysis records.',
+                        desc: 'Review previous audio checks, results, and confidence scores.',
                         icon: History,
-                        color: 'from-emerald-500 via-teal-600 to-cyan-600',
+                        color: 'from-red-500 via-rose-600 to-red-700',
                         badge: `${historyItems.length} Records`
                       },
                       {
                         id: 'reports',
-                        title: 'Forensic Reports',
-                        desc: 'Export official forensic analysis certificates in PDF brief or structured JSON formats.',
+                        title: 'Reports',
+                        desc: 'Download clear summaries of deepfake detection results.',
                         icon: FileText,
-                        color: 'from-blue-500 via-cyan-600 to-teal-600',
-                        badge: 'Export'
+                        color: 'from-red-500 via-rose-600 to-red-700',
+                        badge: 'Reports'
                       },
                       {
                         id: 'docs',
-                        title: 'Physics Architecture',
-                        desc: 'Explore the mathematical foundation, room reflection physics, and spectrogram parameters.',
+                        title: 'RIR Overview',
+                        desc: 'Learn how room impulse response helps detect deepfake audio.',
                         icon: HelpCircle,
-                        color: 'from-indigo-500 via-purple-600 to-pink-600',
-                        badge: 'Docs'
+                        color: 'from-red-500 via-rose-600 to-red-700',
+                        badge: 'Lab'
                       }
                     ].map((mod) => {
                       const Icon = mod.icon;
@@ -377,7 +395,7 @@ export default function App() {
                         <button
                           key={mod.id}
                           onClick={() => setActiveTab(mod.id)}
-                          className="group relative text-left p-6 rounded-3xl bg-slate-900/90 hover:bg-slate-800/90 border border-white/15 hover:border-cyan-400/60 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer flex flex-col justify-between space-y-4 overflow-hidden"
+                          className="group relative text-left p-6 rounded-3xl bg-slate-900/90 hover:bg-slate-800/90 border border-white/15 hover:border-red-400/60 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer flex flex-col justify-between space-y-4 overflow-hidden"
                         >
                           <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${mod.color} opacity-10 rounded-bl-full pointer-events-none group-hover:opacity-25 transition-opacity`} />
                           <div>
@@ -385,18 +403,18 @@ export default function App() {
                               <div className={`p-3 rounded-2xl bg-gradient-to-tr ${mod.color} text-white shadow-lg ring-1 ring-white/20`}>
                                 <Icon className="w-6 h-6" />
                               </div>
-                              <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-cyan-300 border border-white/15">
+                              <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-red-300 border border-white/15">
                                 {mod.badge}
                               </span>
                             </div>
-                            <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                            <h3 className="text-xl font-bold text-white group-hover:text-red-300 transition-colors">
                               {mod.title}
                             </h3>
                             <p className="text-xs text-slate-300 mt-2 leading-relaxed font-medium">
                               {mod.desc}
                             </p>
                           </div>
-                          <div className="flex items-center space-x-2 text-xs font-extrabold text-cyan-400 group-hover:text-cyan-300 pt-3 border-t border-white/10">
+                          <div className="flex items-center space-x-2 text-xs font-extrabold text-red-300 group-hover:text-red-200 pt-3 border-t border-white/10">
                             <span>Launch {mod.title}</span>
                             <span className="group-hover:translate-x-1.5 transition-transform">→</span>
                           </div>

@@ -71,13 +71,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           />
 
           {/* Suspicious Regions & RIR Acoustic Profile */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <SuspiciousRegions anomalies={currentReport.anomalies} />
             <RirVisualizer rir={currentReport.rir} />
           </div>
 
           {/* Spectrogram & Phase Heatmap */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <SpectrogramCanvas
               spectral={currentReport.spectral}
               spectrogramMatrix={currentReport.spectrogramData}

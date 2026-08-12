@@ -47,7 +47,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({ currentReport, onOpenE
   return (
     <div className="space-y-6">
       {/* Top Banner Header */}
-      <div className="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 backdrop-blur-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 backdrop-blur-2xl flex flex-col gap-4">
         <div className="flex items-center space-x-3">
           <div className="p-3 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 shadow-inner">
             <FileText className="w-6 h-6" />
@@ -101,7 +101,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({ currentReport, onOpenE
 
           {/* Executive Verdict Banner */}
           <Card3D glowColor={currentReport.verdict === 'DEEPFAKE_SPOOF' ? 'rose' : currentReport.verdict === 'SUSPICIOUS_SYNTHETIC' ? 'amber' : 'emerald'} className="p-6">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="flex flex-col gap-6">
               <div className="flex items-start space-x-4">
                 <div className={`p-4 rounded-2xl shrink-0 flex items-center justify-center shadow-2xl backdrop-blur-xl ring-2 ${
                   currentReport.verdict === 'DEEPFAKE_SPOOF'
@@ -314,7 +314,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({ currentReport, onOpenE
           </div>
 
           {/* VISUAL CHARTS & GRAPH SECTION */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             {/* GRAPH 1: RIR Wall Reflection Ray-Tracing Graph */}
             <div className="glass-panel rounded-3xl p-6 border border-white/10 shadow-2xl space-y-4 backdrop-blur-2xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -464,7 +464,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({ currentReport, onOpenE
           </div>
 
           {/* Key Evidences & Recommended SOC Actions */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <div className="glass-panel rounded-3xl p-6 border border-white/10 shadow-2xl space-y-4 backdrop-blur-2xl">
               <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400" />
